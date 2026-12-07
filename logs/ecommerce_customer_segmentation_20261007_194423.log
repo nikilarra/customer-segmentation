@@ -1,0 +1,59 @@
+[2026-10-07 19:44:27,617] 76 ecommerce_customer_segmentation - INFO - ==================================================
+[2026-10-07 19:44:27,618] 80 ecommerce_customer_segmentation - INFO - E-Commerce Customer Segmentation Pipeline Started
+[2026-10-07 19:44:27,618] 84 ecommerce_customer_segmentation - INFO - ==================================================
+[2026-10-07 19:44:27,618] 92 ecommerce_customer_segmentation - INFO - STEP 1: Starting data ingestion.
+[2026-10-07 19:44:27,618] 14 ecommerce_customer_segmentation - INFO - Starting data ingestion.
+[2026-10-07 19:44:27,672] 23 ecommerce_customer_segmentation - INFO - Dataset loaded successfully. Shape: (10000, 25)
+[2026-10-07 19:44:27,703] 32 ecommerce_customer_segmentation - INFO - Number of duplicate rows: 0
+[2026-10-07 19:44:27,771] 63 ecommerce_customer_segmentation - INFO - Processed dataset saved at: artifacts/data/processed/processed_customer_data.csv
+[2026-10-07 19:44:27,771] 101 ecommerce_customer_segmentation - INFO - Data ingestion completed. Shape: (10000, 25)
+[2026-10-07 19:44:27,771] 110 ecommerce_customer_segmentation - INFO - STEP 2: Starting EDA.
+[2026-10-07 19:44:27,772] 26 ecommerce_customer_segmentation - INFO - Generating dataset overview.
+[2026-10-07 19:44:27,826] 46 ecommerce_customer_segmentation - INFO - Performing missing value analysis.
+[2026-10-07 19:44:27,830] 75 ecommerce_customer_segmentation - INFO - Numerical columns: ['Age', 'Annual_Income', 'Customer_Tenure_Months', 'Total_Orders', 'Total_Spending', 'Average_Order_Value', 'Website_Visits_Per_Month', 'Mobile_App_Usage_Rate', 'Discount_Usage_Rate', 'Cart_Abandonment_Rate', 'Return_Rate', 'Average_Days_Between_Orders', 'Product_Categories_Purchased', 'Electronics_Spending', 'Fashion_Spending', 'Home_Kitchen_Spending', 'Beauty_Spending', 'Customer_Support_Calls', 'Loyalty_Points', 'Last_Purchase_Days_Ago', 'Marketing_Response_Rate']
+[2026-10-07 19:44:27,830] 79 ecommerce_customer_segmentation - INFO - Categorical columns: ['Customer_ID', 'Gender', 'City_Tier', 'Preferred_Payment_Method']
+[2026-10-07 19:44:27,830] 91 ecommerce_customer_segmentation - INFO - Generating numerical summary.
+[2026-10-07 19:44:27,873] 110 ecommerce_customer_segmentation - INFO - Generating correlation heatmap.
+[2026-10-07 19:44:28,869] 144 ecommerce_customer_segmentation - INFO - Correlation heatmap saved at artifacts/visuals\correlation_heatmap.png
+[2026-10-07 19:44:28,869] 160 ecommerce_customer_segmentation - INFO - Generating univariate analysis plots.
+[2026-10-07 19:44:35,019] 197 ecommerce_customer_segmentation - INFO - Univariate analysis completed.
+[2026-10-07 19:44:35,020] 211 ecommerce_customer_segmentation - INFO - Generating boxplots.
+[2026-10-07 19:44:39,105] 247 ecommerce_customer_segmentation - INFO - Boxplot analysis completed.
+[2026-10-07 19:44:39,105] 261 ecommerce_customer_segmentation - INFO - Generating categorical analysis.
+[2026-10-07 19:46:19,794] 302 ecommerce_customer_segmentation - INFO - Categorical analysis completed.
+[2026-10-07 19:46:19,794] 149 ecommerce_customer_segmentation - INFO - EDA completed successfully.
+[2026-10-07 19:46:19,794] 158 ecommerce_customer_segmentation - INFO - STEP 3: Preparing clustering model.
+[2026-10-07 19:46:19,795] 172 ecommerce_customer_segmentation - INFO - STEP 4: Preparing clustering features.
+[2026-10-07 19:46:19,795] 51 ecommerce_customer_segmentation - INFO - Preparing clustering features.
+[2026-10-07 19:46:19,856] 81 ecommerce_customer_segmentation - INFO - Feature imputation and scaling completed.
+[2026-10-07 19:46:19,856] 190 ecommerce_customer_segmentation - INFO - STEP 5: Running elbow analysis.
+[2026-10-07 19:46:19,856] 101 ecommerce_customer_segmentation - INFO - Running K-Means elbow analysis.
+[2026-10-07 19:46:20,798] 159 ecommerce_customer_segmentation - INFO - Elbow plot saved at artifacts/visuals\elbow_plot.png
+[2026-10-07 19:46:20,798] 204 ecommerce_customer_segmentation - INFO - STEP 6: Running silhouette analysis.
+[2026-10-07 19:46:20,798] 175 ecommerce_customer_segmentation - INFO - Running silhouette analysis.
+[2026-10-07 19:46:22,363] 200 ecommerce_customer_segmentation - INFO - K=2, Silhouette Score=0.2833
+[2026-10-07 19:46:23,752] 200 ecommerce_customer_segmentation - INFO - K=3, Silhouette Score=0.2391
+[2026-10-07 19:46:25,012] 200 ecommerce_customer_segmentation - INFO - K=4, Silhouette Score=0.2562
+[2026-10-07 19:46:26,252] 200 ecommerce_customer_segmentation - INFO - K=5, Silhouette Score=0.2550
+[2026-10-07 19:46:27,551] 200 ecommerce_customer_segmentation - INFO - K=6, Silhouette Score=0.2333
+[2026-10-07 19:46:28,827] 200 ecommerce_customer_segmentation - INFO - K=7, Silhouette Score=0.2210
+[2026-10-07 19:46:30,050] 200 ecommerce_customer_segmentation - INFO - K=8, Silhouette Score=0.2266
+[2026-10-07 19:46:31,426] 200 ecommerce_customer_segmentation - INFO - K=9, Silhouette Score=0.1916
+[2026-10-07 19:46:32,831] 200 ecommerce_customer_segmentation - INFO - K=10, Silhouette Score=0.1891
+[2026-10-07 19:46:32,999] 231 ecommerce_customer_segmentation - INFO - Optimal K : 7
+[2026-10-07 19:46:32,999] 245 ecommerce_customer_segmentation - INFO - STEP 8: Running hierarchical clustering.
+[2026-10-07 19:46:32,999] 251 ecommerce_customer_segmentation - INFO - Running hierarchical clustering.
+[2026-10-07 19:46:36,434] 296 ecommerce_customer_segmentation - INFO - Dendrogram saved at artifacts/visuals\hierarchical_dendrogram.png
+[2026-10-07 19:46:36,434] 258 ecommerce_customer_segmentation - INFO - STEP 9: Running DBSCAN.
+[2026-10-07 19:46:36,434] 313 ecommerce_customer_segmentation - INFO - Running DBSCAN.
+[2026-10-07 19:46:36,532] 330 ecommerce_customer_segmentation - INFO - DBSCAN clusters: {np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9), np.int64(10), np.int64(-1)}
+[2026-10-07 19:46:36,534] 282 ecommerce_customer_segmentation - INFO - STEP 10: Training final K-Means model.
+[2026-10-07 19:46:36,534] 346 ecommerce_customer_segmentation - INFO - Training final K-Means model with K=7
+[2026-10-07 19:46:36,628] 374 ecommerce_customer_segmentation - INFO - K-Means model saved at artifacts/models\kmeans_model.joblib
+[2026-10-07 19:46:36,628] 299 ecommerce_customer_segmentation - INFO - STEP 11: Saving preprocessing objects.
+[2026-10-07 19:46:36,631] 413 ecommerce_customer_segmentation - INFO - Imputer and scaler saved successfully.
+[2026-10-07 19:46:36,631] 313 ecommerce_customer_segmentation - INFO - STEP 12: Creating cluster profiles.
+[2026-10-07 19:46:36,631] 429 ecommerce_customer_segmentation - INFO - Creating cluster profile.
+[2026-10-07 19:46:36,641] 475 ecommerce_customer_segmentation - INFO - Cluster profile saved at artifacts/models\cluster_profile.csv
+[2026-10-07 19:46:36,728] 341 ecommerce_customer_segmentation - INFO - Segmented customer data saved at artifacts/data/processed/segmented_customer_data.csv
+[2026-10-07 19:46:36,742] 377 ecommerce_customer_segmentation - INFO - E-Commerce Customer Segmentation Pipeline completed successfully.
